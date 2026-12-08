@@ -1,0 +1,11 @@
+/local/
+__pycache__/
+*.pyc
+*.nes
+*.NES
+*.dylib
+*.so
+*.mp4
+*.sav
+*.srm
+*.state*

@@ -1,0 +1,145 @@
+{
+  "graph": {
+    "units": 64776,
+    "kinds": {
+      "step": 25736,
+      "relu": 8211,
+      "reglu": 30826,
+      "linear": 3
+    },
+    "affine_depths": 610,
+    "layers": 610,
+    "inexact_units": 0,
+    "unused_inputs": [
+      "pad_noise"
+    ],
+    "nonf32_constants": 0,
+    "hazard_sites": {},
+    "trace_sec": 2.33,
+    "proof_nonbinary_G_gates": 0
+  },
+  "compiled": {
+    "schema": "nogd.circuit.v1",
+    "zero": "experiments/icy_tower/local/nogd-icy-tower/zero",
+    "patch": "experiments/icy_tower/local/nogd-icy-tower/patch",
+    "net": "experiments/icy_tower/local/nogd-icy-tower/net",
+    "zero_sha256": "f5637a12e001916810be119b8e2944cc1975cdb2b3fde656793d964c270fd696",
+    "net_sha256": "328daf4d1947cce84dfa082a6bf079302ba5863169f98d8b796d5b94347b0beb",
+    "rollback_verified": true,
+    "layers": 610,
+    "parameters": 623999,
+    "nonzero_parameters": 246653,
+    "unique_nonzero_weights": 188,
+    "f32_rounded_weights": 0,
+    "sparsity": 0.0,
+    "compacted": true,
+    "sparse": true,
+    "slot_count": 1180,
+    "uncompacted_width": 64822,
+    "checkpoint_bytes": 2495996,
+    "index_parameters": 377346,
+    "compile_sec": 3.56
+  },
+  "disk_mb": {
+    "zero": 5.823,
+    "patch": 6.104,
+    "net": 5.824
+  },
+  "zero_ablation": {
+    "ok": true,
+    "tensors": 3645,
+    "nonzero_tensors": [],
+    "zero_outputs_ok": true
+  },
+  "rollback": {
+    "ok": true,
+    "zero_sha256": "f5637a12e001916810be119b8e2944cc1975cdb2b3fde656793d964c270fd696",
+    "net_sha256": "328daf4d1947cce84dfa082a6bf079302ba5863169f98d8b796d5b94347b0beb",
+    "restored_sha256": "f5637a12e001916810be119b8e2944cc1975cdb2b3fde656793d964c270fd696"
+  },
+  "efficiency": {
+    "ok": true,
+    "tensors": 3645,
+    "total_parameters": 623999,
+    "nonzero_parameters": 246653,
+    "sparsity": 0.0,
+    "unique_nonzero_weights": 188,
+    "total_bytes": 2495996,
+    "layers": 610,
+    "compacted": true,
+    "sparse": true,
+    "weight_parameters": 246653,
+    "index_parameters": 377346,
+    "slot_count": 1180
+  },
+  "obs_domain": {
+    "ok": true,
+    "violations": {}
+  },
+  "mem_domain": {
+    "ok": true,
+    "violations": {}
+  },
+  "lockstep": {
+    "ok": true,
+    "seeds": {
+      "1000": {
+        "max_floor": 304,
+        "best_combo": 178,
+        "ticks": 4483,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 69.3
+      },
+      "1001": {
+        "max_floor": 321,
+        "best_combo": 244,
+        "ticks": 4500,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 69.4
+      },
+      "1002": {
+        "max_floor": 320,
+        "best_combo": 318,
+        "ticks": 4500,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 69.9
+      },
+      "1003": {
+        "max_floor": 306,
+        "best_combo": 186,
+        "ticks": 4500,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 68.4
+      },
+      "1004": {
+        "max_floor": 315,
+        "best_combo": 232,
+        "ticks": 4500,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 69.7
+      },
+      "1005": {
+        "max_floor": 317,
+        "best_combo": 316,
+        "ticks": 4500,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 70.0
+      }
+    },
+    "ticks": 26983,
+    "mismatches": 0,
+    "first_mismatches": []
+  },
+  "boundaries": {
+    "ok": true,
+    "cases": 600,
+    "mismatches": 0,
+    "failures": []
+  },
+  "locality": {
+    "ok": true,
+    "checked": 900,
+    "violations": 0
+  },
+  "ok": true
+}

@@ -1,0 +1,159 @@
+{
+  "graph": {
+    "units": 64088,
+    "kinds": {
+      "reglu": 25104,
+      "step": 14903,
+      "relu": 9073,
+      "linear": 15008
+    },
+    "affine_depths": 550,
+    "layers": 550,
+    "inexact_units": 36861,
+    "unused_inputs": [
+      "pad_noise"
+    ],
+    "nonf32_constants": 0,
+    "hazard_sites": {},
+    "trace_sec": 1.32,
+    "proof_nonbinary_G_gates": 0
+  },
+  "compiled": {
+    "schema": "nogd.circuit.v1",
+    "zero": "experiments/icy_tower/local/nogd-icy-tower-real/zero",
+    "patch": "experiments/icy_tower/local/nogd-icy-tower-real/patch",
+    "net": "experiments/icy_tower/local/nogd-icy-tower-real/net",
+    "zero_sha256": "de8b6e8093b328f88351158e8edd793219c0cb341c373b2caa7e2599f0ef3f4d",
+    "net_sha256": "3929f66381a86c6e327ae7f6a529d66f7594bd964330fe9da2d1fa7d2333c936",
+    "rollback_verified": true,
+    "layers": 550,
+    "parameters": 517413,
+    "nonzero_parameters": 194429,
+    "unique_nonzero_weights": 250,
+    "f32_rounded_weights": 0,
+    "sparsity": 0.0,
+    "compacted": true,
+    "sparse": true,
+    "slot_count": 1931,
+    "uncompacted_width": 64134,
+    "checkpoint_bytes": 2069652,
+    "index_parameters": 322984,
+    "compile_sec": 13.38
+  },
+  "disk_mb": {
+    "zero": 5.358,
+    "patch": 5.136,
+    "net": 5.358
+  },
+  "zero_ablation": {
+    "ok": true,
+    "tensors": 3225,
+    "nonzero_tensors": [],
+    "zero_outputs_ok": true
+  },
+  "rollback": {
+    "ok": true,
+    "zero_sha256": "de8b6e8093b328f88351158e8edd793219c0cb341c373b2caa7e2599f0ef3f4d",
+    "net_sha256": "3929f66381a86c6e327ae7f6a529d66f7594bd964330fe9da2d1fa7d2333c936",
+    "restored_sha256": "de8b6e8093b328f88351158e8edd793219c0cb341c373b2caa7e2599f0ef3f4d"
+  },
+  "efficiency": {
+    "ok": true,
+    "tensors": 3225,
+    "total_parameters": 517413,
+    "nonzero_parameters": 194429,
+    "sparsity": 0.0,
+    "unique_nonzero_weights": 250,
+    "total_bytes": 2069652,
+    "layers": 550,
+    "compacted": true,
+    "sparse": true,
+    "weight_parameters": 194429,
+    "index_parameters": 322984,
+    "slot_count": 1931
+  },
+  "obs_domain": {
+    "ok": true,
+    "violations": {}
+  },
+  "mem_domain": {
+    "ok": true,
+    "violations": {}
+  },
+  "lockstep": {
+    "ok": true,
+    "seeds": {
+      "2000": {
+        "max_floor": 322,
+        "best_combo": 62,
+        "score": 15769,
+        "ticks": 4500,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 125.4
+      },
+      "2001": {
+        "max_floor": 294,
+        "best_combo": 77,
+        "score": 11679,
+        "ticks": 4500,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 125.6
+      },
+      "2002": {
+        "max_floor": 341,
+        "best_combo": 52,
+        "score": 13235,
+        "ticks": 4500,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 125.6
+      },
+      "2003": {
+        "max_floor": 347,
+        "best_combo": 73,
+        "score": 16306,
+        "ticks": 4500,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 125.7
+      },
+      "2004": {
+        "max_floor": 318,
+        "best_combo": 51,
+        "score": 12929,
+        "ticks": 4500,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 125.8
+      },
+      "2005": {
+        "max_floor": 309,
+        "best_combo": 60,
+        "score": 12372,
+        "ticks": 4500,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 125.7
+      }
+    },
+    "ticks": 27000,
+    "mismatches": 0,
+    "first_mismatches": []
+  },
+  "real_game_lockstep": {
+    "ok": true,
+    "trajectories": 8,
+    "ticks": 72262,
+    "mismatches": 0,
+    "first_mismatches": [],
+    "ticks_per_sec": 529.7
+  },
+  "boundaries": {
+    "ok": true,
+    "cases": 600,
+    "mismatches": 0,
+    "failures": []
+  },
+  "locality": {
+    "ok": true,
+    "checked": 900,
+    "violations": 0
+  },
+  "ok": true
+}

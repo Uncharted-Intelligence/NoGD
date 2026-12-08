@@ -1,0 +1,243 @@
+{
+  "policy": "mario.policy",
+  "obs": "mario.obs",
+  "graph": {
+    "units": 92813,
+    "kinds": {
+      "linear": 25584,
+      "step": 42044,
+      "reglu": 9142,
+      "relu": 11283,
+      "lookup": 4760,
+      "static_lookup": 2380,
+      "dynamic_lookup": 2380
+    },
+    "affine_depths": 669,
+    "layers": 5429,
+    "inexact_units": 32243,
+    "unused_inputs": [
+      "air",
+      "facing_right",
+      "pad_noise"
+    ],
+    "nonf32_constants": 0,
+    "hazard_sites": {
+      "LOOKUP_inexact_query": [
+        202,
+        208
+      ],
+      "AND_nonbinary_input": [
+        1783,
+        1785,
+        1787
+      ]
+    },
+    "trace_sec": 5.57,
+    "proof_nonbinary_G_gates": 0
+  },
+  "compiled": {
+    "schema": "nogd.circuit.v1",
+    "zero": "local/nogd-smb1-v2/zero",
+    "patch": "local/nogd-smb1-v2/patch",
+    "net": "local/nogd-smb1-v2/net",
+    "zero_sha256": "94d7139048b7915f86da246512b99b9f55f16f3a00765845eb535c3e3d86c9c0",
+    "net_sha256": "f9a95cd97a14d90f54d992beddf3170164b20784e27719986e73931999a22883",
+    "rollback_verified": true,
+    "layers": 5429,
+    "parameters": 1036384,
+    "nonzero_parameters": 628091,
+    "unique_nonzero_weights": 564,
+    "f32_rounded_weights": 0,
+    "sparsity": 0.003792,
+    "compacted": true,
+    "sparse": true,
+    "slot_count": 3795,
+    "uncompacted_width": 93149,
+    "checkpoint_bytes": 4145536,
+    "index_parameters": 405902,
+    "compile_sec": 25.08
+  },
+  "disk_mb": {
+    "zero": 20.72,
+    "patch": 11.08,
+    "net": 20.73
+  },
+  "zero_ablation": {
+    "ok": true,
+    "tensors": 8624,
+    "nonzero_tensors": [],
+    "zero_outputs_ok": true
+  },
+  "rollback": {
+    "ok": true,
+    "zero_sha256": "94d7139048b7915f86da246512b99b9f55f16f3a00765845eb535c3e3d86c9c0",
+    "net_sha256": "f9a95cd97a14d90f54d992beddf3170164b20784e27719986e73931999a22883",
+    "restored_sha256": "94d7139048b7915f86da246512b99b9f55f16f3a00765845eb535c3e3d86c9c0"
+  },
+  "sizes_bytes": {
+    "payload_bytes": 4145536,
+    "safetensors_bytes": 4839296,
+    "config_bytes": 16892071,
+    "net_directory_bytes": 21732234
+  },
+  "efficiency": {
+    "ok": true,
+    "tensors": 8624,
+    "total_parameters": 1036384,
+    "weight_parameters": 630482,
+    "index_parameters": 405902,
+    "nonzero_parameters": 628091,
+    "sparsity": 0.003792,
+    "unique_nonzero_weights": 564,
+    "total_bytes": 4145536,
+    "layers": 5429,
+    "compacted": true,
+    "sparse": true,
+    "slot_count": 3795
+  },
+  "obs_domain": {
+    "ok": true,
+    "violations": {}
+  },
+  "mem_domain": {
+    "ok": true,
+    "violations": {}
+  },
+  "lockstep": {
+    "ok": true,
+    "stages": {
+      "smb1-nes/1-1": {
+        "outcome": "flag_clear",
+        "ticks": 3281,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 28.4
+      },
+      "smb1-nes/1-4": {
+        "outcome": "axe_clear",
+        "ticks": 1011,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 23.3
+      },
+      "smb1-nes/2-2": {
+        "outcome": "flag_clear",
+        "ticks": 3556,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 28.4
+      },
+      "smb1-nes/2-4": {
+        "outcome": "axe_clear",
+        "ticks": 1144,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 23.7
+      },
+      "smb1-nes/3-3": {
+        "outcome": "flag_clear",
+        "ticks": 2168,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 26.9
+      },
+      "smb1-nes/4-2": {
+        "outcome": "flag_clear",
+        "ticks": 3724,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 28.7
+      },
+      "smb1-nes/4-3": {
+        "outcome": "flag_clear",
+        "ticks": 2672,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 27.7
+      },
+      "smb1-nes/4-4": {
+        "outcome": "axe_clear",
+        "ticks": 3277,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 28.8
+      },
+      "smb1-nes/5-1": {
+        "outcome": "flag_clear",
+        "ticks": 2252,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 32.0
+      },
+      "smb1-nes/6-1": {
+        "outcome": "flag_clear",
+        "ticks": 2105,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 32.6
+      },
+      "smb1-nes/6-3": {
+        "outcome": "flag_clear",
+        "ticks": 2630,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 31.7
+      },
+      "smb1-nes/7-2": {
+        "outcome": "flag_clear",
+        "ticks": 3766,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 32.9
+      },
+      "smb1-nes/7-3": {
+        "outcome": "flag_clear",
+        "ticks": 2420,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 32.7
+      },
+      "smb1-nes/7-4": {
+        "outcome": "axe_clear",
+        "ticks": 3457,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 34.1
+      },
+      "smb1-nes/8-1": {
+        "outcome": "flag_clear",
+        "ticks": 4142,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 35.7
+      },
+      "smb1-nes/8-2": {
+        "outcome": "flag_clear",
+        "ticks": 3239,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 33.0
+      },
+      "smb1-nes/8-3": {
+        "outcome": "flag_clear",
+        "ticks": 2486,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 33.2
+      },
+      "smb1-nes/8-4": {
+        "outcome": "axe_clear",
+        "ticks": 5440,
+        "mismatches": 0,
+        "compiled_ticks_per_sec": 39.0
+      }
+    },
+    "ticks": 52770,
+    "mismatches": 0,
+    "first_mismatches": []
+  },
+  "boundaries": {
+    "ok": true,
+    "cases": 600,
+    "mismatches": 0,
+    "failures": []
+  },
+  "locality": {
+    "ok": true,
+    "checked": 2250,
+    "violations": 0,
+    "unused_inputs": {
+      "names": [
+        "air",
+        "facing_right"
+      ],
+      "ok": true,
+      "checked": 650,
+      "violations": 0
+    }
+  },
+  "ok": true
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block Studio</title>
+<style>
+:root { --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a64; --line:#dddad2; --accent:#2f5d8a; --bad:#a23b2a; --good:#2f6b3a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#161614; --fg:#ecebe6; --muted:#a3a19a; --line:#34332f; --accent:#7fb0e0; --bad:#e08a7a; --good:#8fcf98; } }
+body { background:var(--bg); color:var(--fg); font:15px/1.45 system-ui, sans-serif; margin:0; padding:16px; max-width:1100px; }
+h1 { font-size:20px; margin:0 0 4px; } p.note { color:var(--muted); margin:0 0 16px; }
+fieldset { border:1px solid var(--line); border-radius:6px; padding:12px; margin:0 0 16px; display:flex; flex-wrap:wrap; gap:12px; }
+label { display:flex; flex-direction:column; font-size:13px; color:var(--muted); gap:4px; }
+select, input, button { font:inherit; padding:4px 8px; border:1px solid var(--line); border-radius:4px; background:transparent; color:var(--fg); }
+button { background:var(--accent); color:var(--bg); border:0; cursor:pointer; align-self:flex-end; }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; } td, th { border-bottom:1px solid var(--line); padding:4px 8px; text-align:left; }
+pre { white-space:pre-wrap; font-size:12px; color:var(--muted); } .bad { color:var(--bad); } .good { color:var(--good); }
+</style>
+</head>
+<body>
+<h1>Block Studio</h1>
+<p class="note">Inspect → intervene → rerun → compare. Every rerun is a gated block_run written as new evidence. Readouts are descriptive.</p>
+<fieldset>
+  <label>Prompt entry <select id="entry"></select></label>
+  <label>Start block <input id="start" type="number" min="0" value="0"></label>
+  <label>End block <input id="end" type="number" min="0"></label>
+  <label>Operation <select id="operation"><option>replay</option><option>swap</option><option>interpolate</option></select></label>
+  <label>Donor entry <select id="donor"></select></label>
+  <label>Alpha <input id="alpha" type="number" min="0" max="1" step="0.05" value="0.5"></label>
+  <label>Skip blocks (comma) <input id="skip" placeholder="e.g. 5,6"></label>
+  <button id="go">Rerun</button>
+</fieldset>
+<div id="out"><p class="note">Results appear here.</p></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch('/api/entries').then((r) => r.json()).then((d) => {
+  for (const e of d.entries) { for (const s of [$('entry'), $('donor')]) { const o = document.createElement('option'); o.value = e.id; o.textContent = e.id; s.appendChild(o); } }
+  $('end').value = d.layers - 1; $('start').max = $('end').max = d.layers - 1;
+});
+$('go').onclick = async () => {
+  const body = { entry: $('entry').value, start: +$('start').value, end: +$('end').value, operation: $('operation').value,
+    donor: $('donor').value, alpha: +$('alpha').value, skip: $('skip').value.split(',').filter(Boolean).map(Number) };
+  $('out').innerHTML = '<p class="note">Running (the gate runs on first use of a range)…</p>';
+  const headers = {'Content-Type': 'application/json'};
+  if (window.__NOGD_STUDIO_TOKEN__) headers['X-NoGD-Token'] = window.__NOGD_STUDIO_TOKEN__;
+  const d = await (await fetch('/api/run', { method: 'POST', headers, body: JSON.stringify(body) })).json();
+  if (d.ok === false) { $('out').innerHTML = '<p class="bad">' + esc(d.error.code + ': ' + d.error.message) + '</p>'; return; }
+  const div = d.divergence.first_divergence;
+  let html = '<p>Run <code>' + esc(d.run) + '</code> · input reachability <b>' + esc(d.input.reachability) + '</b></p>';
+  html += '<p>' + (div ? 'First divergence from baseline: block ' + div.block + ', ' + esc(div.array) + ', position ' + div.position
+    : '<span class="good">Identical to the captured baseline for every compared block.</span>') + '</p>';
+  html += '<table><tr><th>Token</th><th>Text</th><th>Logit</th><th>Probability</th></tr>';
+  for (const t of d.readout.top) html += '<tr><td>' + t.token_id + '</td><td>' + esc(t.text ?? '') + '</td><td>' + t.logit.toFixed(3) + '</td><td>' + t.probability.toFixed(4) + '</td></tr>';
+  html += '</table>';
+  for (const t of d.readout.targets) html += '<p>Target ' + t.token_id + ': logit ' + t.logit.toFixed(3) + ', margin vs best other ' + t.margin_vs_best_other.toFixed(3) + '</p>';
+  if (d.readout.kl_reference_to_readout !== undefined) html += '<p>KL(baseline ‖ rerun) = ' + d.readout.kl_reference_to_readout.toExponential(3) + '</p>';
+  html += '<pre>' + esc(JSON.stringify(d.admission, null, 1)) + '</pre>';
+  $('out').innerHTML = html;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+name: NoGD CI
+
+on:
+  push:
+    branches: ["main", "feat/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-stdlib-and-numpy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+        numpy: [false, true]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package
+        run: |
+          if [ "${{ matrix.numpy }}" = "true" ]; then
+            python -m pip install '.[analysis]'
+          else
+            python -m pip install .
+          fi
+      - name: Run core unit tests (from installed wheel outside repo root)
+        run: |
+          TESTS_DIR="$PWD/tests"
+          REPO_DIR="$PWD"
+          cd /tmp
+          python -c "import nogd, sys; p = nogd.__file__; print('nogd.__file__ =', p); assert 'site-packages' in p, p"
+          python -m unittest discover -s "$TESTS_DIR" -v
+          python -m nogd --version
+          python -m nogd.skill_check "$REPO_DIR/skill"
+      - name: Run experiment unit and asset-free tests
+        run: |
+          python -m unittest experiments/icy_tower/test_icy_tower.py -v
+          python -m unittest experiments/mario/sandbox/test_sandbox.py -v
+      - name: Smoke test CLI demos, doctor, schemas, skill install, and benchmark
+        run: |
+          TMP_DIR=$(mktemp -d)
+          nogd --version
+          nogd -V
+          nogd doctor --format human
+          nogd demo --output "$TMP_DIR/demo"
+          nogd research-demo --output "$TMP_DIR/research-demo"
+          nogd circuit-demo --output "$TMP_DIR/circuit"
+          nogd circuit-loop-demo --output "$TMP_DIR/looped"
+          nogd circuit-info "$TMP_DIR/looped/net"
+          nogd circuit-run "$TMP_DIR/looped/net" --input '{"n": 3, "noise": 0}' --max-steps 8
+          nogd solve-demo --output "$TMP_DIR/solve"
+          nogd solve-inspect "$TMP_DIR/solve/net"
+          nogd assoc-demo --output "$TMP_DIR/assoc"
+          nogd es-demo --output "$TMP_DIR/es"
+          nogd schema list
+          nogd schema show hybrid
+          nogd skill install --destination "$TMP_DIR/skill"
+          nogd skill check --destination "$TMP_DIR/skill"
+          python3 "$TMP_DIR/skill/scripts/run.py" --version
+          python -W error::RuntimeWarning benchmarks/wsp_benchmark.py
+
+  build-and-verify-distributions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build sdist and wheel without packaging warnings
+        run: |
+          python -m pip install --upgrade build
+          python -m build --outdir dist .
+          ls -la dist/
+      - name: Verify wheel license metadata and clean install outside checkout
+        run: |
+          python - <<'PY'
+          import glob, zipfile
+          whl = glob.glob("dist/nogd-*.whl")[0]
+          with zipfile.ZipFile(whl) as zf:
+              meta_name = [n for n in zf.namelist() if n.endswith(".dist-info/METADATA")][0]
+              meta = zf.read(meta_name).decode("utf-8")
+              assert "License-Expression: Apache-2.0" in meta, meta
+              assert "License-File: LICENSE" in meta, meta
+              print("Wheel metadata verified:", meta_name)
+          PY
+          TMP_DIR=$(mktemp -d)
+          python -m venv "$TMP_DIR/venv"
+          "$TMP_DIR/venv/bin/pip" install --no-index --find-links dist nogd
+          cd /tmp
+          "$TMP_DIR/venv/bin/python" -c "import nogd; print(nogd.__file__); assert 'site-packages' in nogd.__file__"
+          "$TMP_DIR/venv/bin/nogd" --version
+          "$TMP_DIR/venv/bin/nogd" doctor --format human
+          "$TMP_DIR/venv/bin/nogd" skill install --destination "$TMP_DIR/skill"
+          "$TMP_DIR/venv/bin/nogd" skill check --destination "$TMP_DIR/skill"
+      - name: Verify unpacked sdist runs its own unit tests cleanly
+        run: |
+          TMP_DIR=$(mktemp -d)
+          tar -xzf dist/nogd-*.tar.gz -C "$TMP_DIR"
+          SDIST_DIR=$(echo "$TMP_DIR"/nogd-*)
+          python -m venv "$TMP_DIR/svenv"
+          "$TMP_DIR/svenv/bin/pip" install "$SDIST_DIR"
+          cd "$SDIST_DIR"
+          "$TMP_DIR/svenv/bin/python" -m unittest discover -s tests -v

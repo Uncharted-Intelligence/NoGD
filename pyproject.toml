@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nogd"
+version = "0.3.0"
+description = "Weight-space programming harness for inspecting, editing, compiling, merging, pruning, and auditing safetensors checkpoints without gradient descent."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "Uncharted Intelligence"}]
+maintainers = [{name = "Uncharted Intelligence"}]
+keywords = ["safetensors", "weight-space-programming", "model-editing", "model-merging", "circuit-compilation", "mech-interp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Uncharted-Intelligence/NoGD"
+Repository = "https://github.com/Uncharted-Intelligence/NoGD"
+Issues = "https://github.com/Uncharted-Intelligence/NoGD/issues"
+
+[project.optional-dependencies]
+analysis = ["numpy>=1.24"]
+inference = ["numpy>=1.24", "torch>=2.4", "transformers>=4.45; python_version>='3.10'", "safetensors>=0.4"]
+dev = ["numpy>=1.24", "pytest>=7.0"]
+all = ["numpy>=1.24", "torch>=2.4", "transformers>=4.45; python_version>='3.10'", "safetensors>=0.4"]
+
+[project.scripts]
+nogd = "nogd.cli:entry"
+
+[tool.setuptools]
+include-package-data = false
+packages = [
+    "nogd",
+    "nogd.blocks",
+    "nogd.workers",
+    "nogd_skill",
+    "nogd_skill.agents",
+    "nogd_skill.references",
+    "nogd_skill.scripts",
+]
+
+[tool.setuptools.package-dir]
+nogd = "nogd"
+"nogd.blocks" = "nogd/blocks"
+"nogd.workers" = "nogd/workers"
+nogd_skill = "skill"
+"nogd_skill.agents" = "skill/agents"
+"nogd_skill.references" = "skill/references"
+"nogd_skill.scripts" = "skill/scripts"
+
+[tool.setuptools.package-data]
+nogd = ["viewer.html"]
+"nogd.blocks" = ["studio.html"]
+nogd_skill = ["SKILL.md"]
+"nogd_skill.agents" = ["*.yaml"]
+"nogd_skill.references" = ["*.md"]
+"nogd_skill.scripts" = ["*.py"]

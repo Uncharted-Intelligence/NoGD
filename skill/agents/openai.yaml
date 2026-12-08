@@ -1,0 +1,4 @@
+interface:
+  display_name: "NoGD (!GD)"
+  short_description: "Inspect, edit, compile, and audit safetensors weights without gradient descent"
+  default_prompt: "Use $nogd to inspect the local checkpoint, construct or compile a reversible weight edit without gradient descent, verify rollback, and audit the result."
