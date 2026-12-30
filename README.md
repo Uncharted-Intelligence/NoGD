@@ -2,6 +2,8 @@
 
 NoGD (`!GD`, CLI command `nogd`) is an Apache-2.0 toolkit for **weight-space programming**: inspecting `.safetensors` checkpoints directly on CPU, editing or merging weights without gradient descent, compiling Python logic and closed-form perceptrons into `.safetensors` weights from all zeros, and reversing patched edits byte-for-byte.
 
+See [how we programmed neural networks without gradient descent](https://www.unchartedintelligence.ai/blog/nogd), from handwritten digit recognition to playing Super Mario Bros.
+
 ## How the pieces fit together
 
 NoGD covers three main workflows over the same `.safetensors` format and SHA-256 patch contract:
